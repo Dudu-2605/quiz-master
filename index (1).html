@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quiz Master</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1330">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Quiz Master é um jogo de perguntas e respostas para celular com bandeiras, mapas, matemática e conhecimentos gerais. A tela inicial mostra perfil, nível, XP, moedas e atalhos para jogar, duelos, desafios, ranking e conquistas. Visual azul-marinho com detalhes em ciano e roxo, no estilo de app de quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a1330;--bg2:#101c44;--card:#16275a;--line:#2a3f86;--txt:#eef2ff;--mut:#9fb0e6;--blue:#2f6bff;--pur:#8a4dff;--cy:#22d3ee;--gold:#ffc83d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 60% at 50% -10%,#1b2f78 0%,var(--bg) 60%);color:var(--txt);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background-color:var(--bg)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+#app{max-width:480px;margin:0 auto;padding:16px 16px 32px}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.logo{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.logo svg{width:44px;height:44px;flex:none}
+.logo h1{font-size:26px;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,var(--cy),var(--blue),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.profile{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--pur),var(--cy));display:grid;place-items:center;font-size:26px;flex:none;border:0}
+.pinfo{flex:1;min-width:0}
+.pname{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.bar{height:9px;border-radius:9px;background:#0b1740;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pur));border-radius:9px;transition:width .8s ease}
+.coins{font-weight:800;color:var(--gold);text-align:right;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--mut)}
+h2{font-size:15px;color:var(--mut);font-weight:700;margin:6px 2px 8px}
+.modes{display:grid;gap:10px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border-radius:20px;padding:16px;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s}
+.mode:active{transform:scale(.97)}
+.mode svg{width:44px;height:44px;flex:none}
+.mode strong{display:block;font-size:19px}.mode small{opacity:.88;font-size:13px}
+.m1{background:linear-gradient(120deg,#1a56e8,#22d3ee)}
+.m2{background:linear-gradient(120deg,#6d28d9,#2f6bff)}
+.m3{background:linear-gradient(120deg,#a14dff,#e24dc0)}
+.play{width:100%;margin:16px 0 10px;padding:16px;border-radius:18px;font-size:20px;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--pur));box-shadow:0 0 24px rgba(47,107,255,.55)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.btn:active{background:var(--line)}
+.btn span{font-size:22px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.top h1{font-size:21px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;line-height:1.5;color:var(--mut)}
+.panel b{color:var(--txt)}
+.tag{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:99px;background:#0b1740;border:1px solid var(--line);font-size:12px;color:var(--cy)}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0b1740;color:var(--txt);font:inherit;margin:10px 0}
+.save{width:100%;padding:14px;border-radius:14px;background:linear-gradient(90deg,var(--blue),var(--pur));font-weight:800}
+.av-grid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.av-grid button{width:48px;height:48px;border-radius:50%;background:#0b1740;border:2px solid var(--line);font-size:24px}
+.av-grid button.on{border-color:var(--cy)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const I18N={"pt-BR":{
+play:"Jogar",duel:"Duelo",daily:"Desafios",rank:"Ranking",ach:"Conquistas",cfg:"Ajustes",
+flags:"Bandeiras e geografia",flagsD:"Bandeiras, formas, capitais e mapa",math:"Matemática com IA",mathD:"Contas novas a cada partida",
+gen:"Conhecimentos gerais",genD:"História, ciência, esportes e mais",
+lvl:"Nível",rec:"Recorde",wins:"Vitórias",back:"Voltar",
+soon:"Esta tela entra nas próximas etapas.",save:"Salvar perfil",name:"Seu apelido",avatar:"Escolha um avatar"}};
+const T=k=>I18N["pt-BR"][k]||k;
+const KEY="quizmaster:perfil:v1";
+const AVATARS=["🦊","🐼","🚀","🦉","🐙","⚡","🎯","👑"];
+const def={nome:"Visitante",avatar:"🦊",xp:0,moedas:0,recorde:0,vitorias:0};
+function load(){try{return Object.assign({},def,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return {...def}}}
+function save(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}
+let P=load();
+const xpNeed=l=>100+(l-1)*50;
+function nivel(xp){let l=1,r=xp;while(r>=xpNeed(l)){r-=xpNeed(l);l++}return{l,r,n:xpNeed(l)}}
+const ICON={
+flags:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M4 24h40M24 4c-9 10-9 30 0 40M24 4c9 10 9 30 0 40" fill="none" stroke="#fff" stroke-width="2.5"/></svg>',
+math:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 14h12M16 8v12M28 14h12M10 34h12M28 28l12 12M40 28L28 40"/></svg>',
+gen:'<svg viewBox="0 0 48 48"><path d="M24 4a14 14 0 0 0-8 25c2 2 2 4 2 6h12c0-2 0-4 2-6a14 14 0 0 0-8-25z" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 41h12M20 46h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'};
+const LOGO='<svg viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8a4dff"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="13" fill="url(#g)"/><text x="24" y="33" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="Trebuchet MS,sans-serif">?</text></svg>';
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const INFO={
+play:["Jogar","Modalidades solo com pontuação, sequência de acertos e recordes.","Etapas 2 a 4"],
+flags:["Bandeiras e geografia","Bandeiras, silhuetas, capitais e localização no mapa, em 7 categorias e 3 dificuldades.","Etapa 2"],
+math:["Matemática com IA","Questões novas verificadas por cálculo, em 4 níveis. Sem servidor configurado, usa contas geradas no aparelho.","Etapa 3"],
+gen:["Conhecimentos gerais","10 categorias com banco de perguntas que pode crescer.","Etapa 4"],
+duel:["Duelo","5.000 de vida, 10 segundos por pergunta. Presencial, contra BOT ou online.","Etapa 5"],
+daily:["Desafios diários","Metas simples todo dia, com recompensas equilibradas.","Etapa 6"],
+rank:["Ranking","Geral e por modalidade, gravado no servidor.","Etapa 6"],
+ach:["Conquistas","Medalhas por marcos de jogo.","Etapa 6"]};
+function home(){
+const n=nivel(P.xp);
+app.innerHTML=`
+<div class="logo">${LOGO}<h1>Quiz Master</h1></div>
+<div class="profile">
+<button class="avatar" data-go="cfg" aria-label="Editar perfil">${P.avatar}</button>
+<div class="pinfo"><div class="pname">${esc(P.nome)}</div><div class="lvl">${T("lvl")} ${n.l} · ${n.r}/${n.n} XP</div><div class="bar"><i id="xpb"></i></div></div>
+<div class="coins">🪙 ${P.moedas}</div></div>
+<div class="stats"><div class="stat"><b>${P.xp}</b><span>XP total</span></div><div class="stat"><b>${P.recorde}</b><span>${T("rec")}</span></div><div class="stat"><b>${P.vitorias}</b><span>${T("wins")}</span></div></div>
+<h2>Modalidades</h2>
+<div class="modes">
+<button class="mode m1" data-go="flags">${ICON.flags}<span><strong>${T("flags")}</strong><small>${T("flagsD")}</small></span></button>
+<button class="mode m2" data-go="math">${ICON.math}<span><strong>${T("math")}</strong><small>${T("mathD")}</small></span></button>
+<button class="mode m3" data-go="gen">${ICON.gen}<span><strong>${T("gen")}</strong><small>${T("genD")}</small></span></button>
+</div>
+<button class="play" data-go="play">▶ ${T("play")}</button>
+<div class="row">
+<button class="btn" data-go="duel"><span>⚔️</span>${T("duel")}</button>
+<button class="btn" data-go="daily"><span>📅</span>${T("daily")}</button>
+<button class="btn" data-go="rank"><span>🏆</span>${T("rank")}</button>
+<button class="btn" data-go="ach"><span>🏅</span>${T("ach")}</button>
+</div>
+<div style="margin-top:10px"><button class="btn" style="width:100%;flex-direction:row;justify-content:center" data-go="cfg"><span>⚙️</span>${T("cfg")}</button></div>`;
+requestAnimationFrame(()=>{const b=document.getElementById("xpb");if(b)b.style.width=Math.round(n.r/n.n*100)+"%"});
+}
+function topbar(t){return `<div class="top"><button class="back" data-go="home">← ${T("back")}</button><h1>${t}</h1></div>`}
+function soon(k){const[t,d,e]=INFO[k];app.innerHTML=topbar(t)+`<div class="panel"><b>${d}</b><br>${T("soon")}<br><span class="tag">${e}</span></div>`}
+let tmp;
+function cfg(){
+tmp={nome:P.nome,avatar:P.avatar};
+app.innerHTML=topbar(T("cfg"))+`<div class="panel"><label for="nm"><b>${T("name")}</b></label>
+<input id="nm" maxlength="16" value="${esc(P.nome)}">
+<b>${T("avatar")}</b><div class="av-grid">${AVATARS.map(a=>`<button data-av="${a}" class="${a===P.avatar?"on":""}" aria-label="Avatar ${a}">${a}</button>`).join("")}</div>
+<button class="save" id="sv">${T("save")}</button></div>`;
+}
+document.addEventListener("click",e=>{
+const a=e.target.closest("[data-av]");
+if(a){tmp.avatar=a.dataset.av;document.querySelectorAll("[data-av]").forEach(x=>x.classList.toggle("on",x===a));return}
+if(e.target.id==="sv"){const v=document.getElementById("nm").value.trim();P.nome=v||"Visitante";P.avatar=tmp.avatar;save(P);home();return}
+const g=e.target.closest("[data-go]");if(!g)return;
+const k=g.dataset.go;
+if(k==="home")home();else if(k==="cfg")cfg();else soon(k);
+window.scrollTo(0,0);
+});
+home();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
